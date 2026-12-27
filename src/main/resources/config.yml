@@ -1,0 +1,224 @@
+config-version: 2
+
+options:
+  log-to-console: true
+  log-folder: "logs"
+  database-file: "data.db"
+  notification-permission: "picheck.notify"
+  permission-per-check: true
+
+menu:
+  title: "&#ff5555PiCheck &8| &7%player%"
+  size: 27
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: "&7 "
+  items:
+    anydesk:
+      material: RED_DYE
+      slot: 10
+      name: "&cAnyDesk"
+      lore:
+        - "&7Нажми, чтобы начать проверку"
+    discord:
+      material: PURPLE_DYE
+      slot: 12
+      name: "&5Discord"
+      lore:
+        - "&7Нажми, чтобы начать проверку"
+    telegram:
+      material: LIGHT_BLUE_DYE
+      slot: 14
+      name: "&bTelegram"
+      lore:
+        - "&7Нажми, чтобы начать проверку"
+
+cooldown:
+  enabled: true
+  seconds: 60
+  per-check: true
+  bypass-permission: "picheck.bypass.cooldown"
+
+timer:
+  enabled: true
+  seconds: 60
+  actionbar: "&cПроверка &f%check% &7осталось &c%time% сек"
+  on-timeout:
+    commands:
+      - "broadcast &c%player% не прошёл проверку %check% вовремя"
+
+on-leave:
+  commands:
+    - "broadcast &c%player% вышел во время проверки %check%"
+
+freeze:
+  cancel-move: true
+  cancel-commands: true
+  cancel-block-break: true
+  cancel-block-place: true
+  cancel-interact: true
+  cancel-drop: true
+  cancel-damage: true
+
+sounds:
+  check-target: "BLOCK_NOTE_BLOCK_PLING"
+  check-staff: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  pass-target: "ENTITY_PLAYER_LEVELUP"
+  pass-staff: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  error: "ENTITY_VILLAGER_NO"
+  menu-click: "UI_BUTTON_CLICK"
+
+messages:
+  no-permission: "&cНедостаточно прав."
+  usage: "&cИспользование: &f/picheck check <игрок> <тип>&7, &f/picheck menu <игрок>"
+  player-only: "&cКоманда доступна только игроку."
+  player-not-found: "&cИгрок не найден."
+  unknown-check: "&cНеизвестная проверка: &f%check%"
+  already-active: "&cИгрок &f%player% &cуже находится на проверке."
+  no-active-check: "&cУ игрока &f%player% &cнет активной проверки."
+  wrong-check-type: "&cАктивная проверка не совпадает с типом &f%check%&c."
+  cooldown: "&cПодожди ещё &f%time% сек&c перед проверкой &f%check%&c."
+
+  history-header: "&8&m----------&r &cИстория проверок &8&m----------"
+  history-line: "&8- &f%check% &7| &f%status% &7| &f%staff% &7| &f%started%"
+  history-empty: "&7История пуста."
+
+  notes-header: "&8&m----------&r &cЗаметки &8&m----------"
+  notes-line: "&8- &f%staff%&7: &f%note% &8(%time%)"
+  notes-empty: "&7Заметок нет."
+  note-added: "&aЗаметка добавлена для игрока &f%player%&a."
+
+  info-header: "&8&m----------&r &cИнформация &8&m----------"
+  info-line: "&7%key%: &f%value%"
+
+  reload: "&aКонфигурация перезагружена."
+
+  cancel:
+    success: "&aТаймер проверки для игрока &f%player% &aостановлен."
+    no-active: "&cУ игрока &f%player% &cнет активной проверки."
+    no-timer: "&cУ проверки игрока &f%player% &cнет активного таймера."
+    broadcast: "&8[&ePiCheck&8] &f%staff% &7остановил таймер проверки &e%check% &7для игрока &f%player%&7."
+
+  pass-target-title: "&aПРОВЕРКА ПРОЙДЕНА"
+  pass-target-subtitle: "&fСпасибо!"
+  pass-target-chat:
+    - "&8&m----------------------------------------"
+    - "&aПроверка &f%check% &aпройдена."
+    - "&8&m----------------------------------------"
+
+  pass-staff-title: "&aПроверка пройдена"
+  pass-staff-subtitle: "&fИгрок: %player%"
+  pass-staff-chat:
+    - "&8[&aPiCheck&8] &7Игрок &f%player% &7прошёл проверку &f%check%&7."
+
+  timeout-target-chat:
+    - "&8&m----------------------------------------"
+    - "&cВремя проверки &f%check% &cистекло."
+    - "&8&m----------------------------------------"
+
+  help:
+    - "&8&m----------&r &cPiCheck &8&m----------"
+    - "&f/picheck check <игрок> <тип>"
+    - "&f/picheck menu <игрок>"
+    - "&f/picheck pass <игрок> [тип]"
+    - "&f/picheck cancel <игрок> &7(остановить таймер)"
+    - "&f/picheck history <игрок>"
+    - "&f/picheck history staff <админ>"
+    - "&f/picheck note <игрок> <текст>"
+    - "&f/picheck notes <игрок>"
+    - "&f/picheck info <игрок>"
+    - "&f/picheck reload"
+
+  broadcast:
+    check: "&8[&cPiCheck&8] &f%staff% &7начал проверку &c%check% &7для игрока &f%player%&7."
+    pass: "&8[&aPiCheck&8] &f%staff% &7завершил проверку &a%check% &7для игрока &f%player%&7."
+    left: "&8[&cPiCheck&8] &f%player% &7вышел во время проверки &c%check%&7."
+    timeout: "&8[&cPiCheck&8] &f%player% &7не прошёл проверку &c%check% &7вовремя."
+    note: "&8[&ePiCheck&8] &f%staff% &7добавил заметку для &f%player%&7: &f%note%"
+    reload: "&8[&aPiCheck&8] &f%staff% &7перезагрузил конфигурацию."
+
+checks:
+  anydesk:
+    target:
+      title: "&#ff5555ПРОВЕРКА"
+      subtitle: "&fПодключи AnyDesk"
+      fade-in: 10
+      stay: 70
+      fade-out: 20
+      teleport:
+        world: "world"
+        x: 100.5
+        y: 100.0
+        z: 100.5
+        yaw: 0.0
+        pitch: 0.0
+      chat:
+        - "&8&m----------------------------------------"
+        - "&cПРОВЕРКА: &fAnyDesk"
+        - "&7Администрация просит тебя подключиться."
+        - "&8&m----------------------------------------"
+    staff:
+      title: "&cПроверка начата"
+      subtitle: "&fИгрок: %player%"
+      fade-in: 5
+      stay: 40
+      fade-out: 10
+      chat:
+        - "&8[&cPiCheck&8] &7Проверка &f%check% &7для &f%player% &7начата."
+
+  discord:
+    target:
+      title: "&#bd93f9ПРОВЕРКА"
+      subtitle: "&fПодключи Discord"
+      fade-in: 10
+      stay: 70
+      fade-out: 20
+      teleport:
+        world: "world"
+        x: 200.5
+        y: 100.0
+        z: 200.5
+        yaw: 0.0
+        pitch: 0.0
+      chat:
+        - "&8&m----------------------------------------"
+        - "&5ПРОВЕРКА: &fDiscord"
+        - "&7Администрация просит тебя зайти в Discord."
+        - "&8&m----------------------------------------"
+    staff:
+      title: "&5Проверка начата"
+      subtitle: "&fИгрок: %player%"
+      fade-in: 5
+      stay: 40
+      fade-out: 10
+      chat:
+        - "&8[&5PiCheck&8] &7Проверка &f%check% &7для &f%player% &7начата."
+
+  telegram:
+    target:
+      title: "&#55aaffПРОВЕРКА"
+      subtitle: "&fНапиши в Telegram"
+      fade-in: 10
+      stay: 70
+      fade-out: 20
+      teleport:
+        world: "world"
+        x: 300.5
+        y: 100.0
+        z: 300.5
+        yaw: 0.0
+        pitch: 0.0
+      chat:
+        - "&8&m----------------------------------------"
+        - "&bПРОВЕРКА: &fTelegram"
+        - "&7Администрация просит тебя написать в Telegram."
+        - "&8&m----------------------------------------"
+    staff:
+      title: "&bПроверка начата"
+      subtitle: "&fИгрок: %player%"
+      fade-in: 5
+      stay: 40
+      fade-out: 10
+      chat:
+        - "&8[&bPiCheck&8] &7Проверка &f%check% &7для &f%player% &7начата."

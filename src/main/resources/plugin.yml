@@ -1,0 +1,65 @@
+name: PiCheck
+version: '2.1.0'
+main: pi6.f1xal.ru.PiCheck
+api-version: '26.2'
+depend: [PiLib]
+description: Advanced player check plugin.
+
+commands:
+  picheck:
+    description: Main PiCheck command.
+    usage: /picheck help
+    aliases: [check]
+
+permissions:
+  picheck.use:
+    description: Allows using PiCheck.
+    default: op
+
+  picheck.reload:
+    description: Allows reloading config.
+    default: op
+
+  picheck.menu:
+    description: Allows using menu.
+    default: op
+
+  picheck.pass:
+    description: Allows passing checks.
+    default: op
+
+  picheck.cancel:
+    description: Allows canceling checks.
+    default: op
+
+  picheck.history:
+    description: Allows viewing history.
+    default: op
+
+  picheck.note:
+    description: Allows adding notes.
+    default: op
+
+  picheck.info:
+    description: Allows viewing player info.
+    default: op
+
+  picheck.notify:
+    description: Receives admin notifications.
+    default: op
+
+  picheck.bypass.cooldown:
+    description: Bypasses cooldowns.
+    default: op
+
+  picheck.check.anydesk:
+    description: Allows anydesk check.
+    default: op
+
+  picheck.check.discord:
+    description: Allows discord check.
+    default: op
+
+  picheck.check.telegram:
+    description: Allows telegram check.
+    default: op
